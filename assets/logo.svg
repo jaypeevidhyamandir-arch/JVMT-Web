@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="School crest">
+  <!-- Placeholder crest. Replace with the school's official logo (assets/logo.png or logo.svg). -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5aa8"/><stop offset="1" stop-color="#0a2a55"/></linearGradient>
+  </defs>
+  <path d="M60 4 L108 18 V58 C108 86 88 106 60 116 C32 106 12 86 12 58 V18 Z" fill="url(#g)" stroke="#f5a623" stroke-width="5"/>
+  <path d="M60 14 L98 25 V58 C98 80 83 96 60 105 C37 96 22 80 22 58 V25 Z" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.5"/>
+  <!-- open book -->
+  <path d="M30 70 C40 64 52 64 60 70 C68 64 80 64 90 70 V88 C80 82 68 82 60 88 C52 82 40 82 30 88 Z" fill="#fff8ea"/>
+  <path d="M60 70 V88" stroke="#0f3d7a" stroke-width="2"/>
+  <!-- lamp of knowledge -->
+  <path d="M60 30 C66 38 68 44 60 52 C52 44 54 38 60 30 Z" fill="#f5a623"/>
+  <path d="M60 38 C62.5 42 63 45 60 48 C57 45 57.5 42 60 38 Z" fill="#fff3d0"/>
+  <path d="M48 54 H72 L68 62 H52 Z" fill="#f5a623"/>
+  <text x="60" y="80" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="9" fill="#0f3d7a" letter-spacing="1">JVM</text>
+</svg>
