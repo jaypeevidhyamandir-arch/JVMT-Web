@@ -471,3 +471,8 @@ button { font: inherit; cursor: pointer; }
   .g-item figcaption { font-size: .82rem; padding: 24px 10px 10px; }
   .step::after { display: none; }
 }
+
+/* Enquiry form extras */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry-form { position: relative; }
+.enquiry-form button:disabled { opacity: .7; cursor: wait; transform: none; }

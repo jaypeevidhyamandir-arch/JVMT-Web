@@ -17,7 +17,12 @@ const SCHOOL = {
   phone: "",                                    // e.g. "+91 98765 43210"
   phone2: "",
   email: "",                                    // e.g. "info@jvmtomri.edu.in"
-  officeHours: "Monday – Saturday, 8:00 AM – 2:00 PM",   // REPLACE if different
+  /* Admission enquiry form → Google Sheet.
+     Paste the Web app URL from Apps Script here (see SETUP-GOOGLE-SHEET.md).
+     It looks like: https://script.google.com/macros/s/XXXXXXXX/exec */
+  enquiryUrl: "",
+
+  officeHours:"Monday – Saturday, 8:00 AM – 2:00 PM",   // REPLACE if different
   mapQuery: "Jaypee Vidya Mandir Tomri Bulandshahr",
 
   social: {                                     // leave "" to hide an icon

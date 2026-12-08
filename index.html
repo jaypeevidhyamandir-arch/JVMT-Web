@@ -410,7 +410,9 @@
             </select>
           </label>
         </div>
-        <label>Message (optional)<textarea name="message" rows="3"></textarea></label>
+        <label>Message (optional)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+        <!-- Spam trap: hidden from people, bots tend to fill it -->
+        <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
         <button type="submit" class="btn btn-accent btn-block">Send Enquiry <i class="fa-solid fa-paper-plane"></i></button>
         <p class="form-status" id="formStatus" role="status"></p>
       </form>

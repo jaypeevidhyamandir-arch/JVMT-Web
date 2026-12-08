@@ -35,7 +35,7 @@ Until a photo is added, a neat placeholder is shown instead.
 ## Verify before publishing
 - Affiliation No. **2132462** and the address were taken from the CBSE SARAS listing. Please confirm them.
 - The motto "Learn · Lead · Serve", office hours, and the sample notices and events are placeholders.
-- The enquiry form opens the parent's email app addressed to `email`. Set `email` in config.js first. For direct form submission, connect a service such as Formspree or Google Forms.
+- The enquiry form saves to a Google Sheet once `enquiryUrl` is set in config.js. See [SETUP-GOOGLE-SHEET.md](SETUP-GOOGLE-SHEET.md). Until then, it falls back to opening the parent's email app (if `email` is set).
 
 ## Preview locally
 Double-click `index.html`, or run `python -m http.server` in this folder and open http://localhost:8000.

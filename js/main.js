@@ -167,17 +167,43 @@
 
   /* ---------- Admission enquiry form ---------- */
   const form = $("#enquiryForm"), status = $("#formStatus");
-  form.addEventListener("submit", e => {
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const submitHtml = submitBtn.innerHTML;
+  const setStatus = (text, kind) => { status.className = "form-status" + (kind ? " " + kind : ""); status.textContent = text; };
+  const callLine = S.phone ? ` or call ${S.phone}` : " or contact the school office";
+
+  form.addEventListener("submit", async e => {
     e.preventDefault();
-    status.className = "form-status";
+    setStatus("");
     if (!form.checkValidity()) {
       const bad = form.querySelector(":invalid");
-      status.textContent = "Please fill in all required fields correctly.";
-      status.classList.add("error");
+      setStatus("Please fill in all required fields correctly.", "error");
       bad && bad.focus();
       return;
     }
     const d = Object.fromEntries(new FormData(form));
+
+    // 1) Google Sheet (preferred)
+    if (S.enquiryUrl) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending… <i class="fa-solid fa-spinner fa-spin"></i>';
+      try {
+        // URL-encoded body = "simple" request, so no CORS preflight is needed for Apps Script
+        const res = await fetch(S.enquiryUrl, { method: "POST", body: new URLSearchParams(d) });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok || !out.ok) throw new Error(out.error || "Request failed");
+        setStatus(`Thank you, ${d.parent}! Your enquiry has been received. The school office will contact you soon.`, "ok");
+        form.reset();
+      } catch (err) {
+        setStatus(`Sorry, your enquiry could not be sent. Please try again${callLine}.`, "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitHtml;
+      }
+      return;
+    }
+
+    // 2) Fallback: open the visitor's email app
     const body = `Parent's name: ${d.parent}\nPhone: ${d.phone}\nChild's name: ${d.child}\nClass applying for: ${d.class}\n\n${d.message || ""}`;
     if (S.email) {
       window.location.href = `mailto:${S.email}?subject=${encodeURIComponent("Admission Enquiry — " + d.child + " (" + d.class + ")")}&body=${encodeURIComponent(body)}`;
