@@ -45,6 +45,7 @@
     const bg = $("#heroBg");
     bg.style.backgroundImage = `url("${encodeURI(S.heroImage)}")`;
     bg.classList.add("has-photo");
+    $("#home").classList.add("photo-hero");
   }
 
   /* ---------- Social icons ---------- */
@@ -81,7 +82,8 @@
   $("#noticeList").innerHTML = notices.length ? notices.map(n => {
     const link = safeUrl(n.link);
     const title = link ? `<a href="${esc(link)}"${/^https?:/.test(link) || /\.pdf$/i.test(link) ? ' target="_blank" rel="noopener"' : ""}>${esc(n.title)}</a>` : esc(n.title);
-    return `<li><span class="n-date">${fmtDate(n.date)}</span><div><span class="n-tag">${esc(n.tag || "Notice")}</span>${isNew(n.date) ? '<span class="n-new">New</span>' : ""}<p>${title}</p></div></li>`;
+    const when = n.date ? fmtDate(n.date) : `<i class="fa-solid ${/\.pdf$/i.test(link) ? "fa-file-pdf" : "fa-file-lines"}" aria-hidden="true"></i>`;
+    return `<li><span class="n-date">${when}</span><div><span class="n-tag">${esc(n.tag || "Notice")}</span>${isNew(n.date) ? '<span class="n-new">New</span>' : ""}<p>${title}</p></div></li>`;
   }).join("") : `<li class="empty">No notices at the moment.</li>`;
 
   const tickerItems = notices.slice(0, 5).map(n => `<span><i class="fa-solid fa-circle"></i> ${esc(n.title)}</span>`).join("");
@@ -160,6 +162,21 @@
       ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="d-view"><i class="fa-solid fa-file-pdf"></i> View</a>`
       : '<span class="d-pending">To be uploaded</span>'}</li>`;
   }).join("");
+
+  /* ---------- Board results ---------- */
+  const resWrap = $("#resultsWrap");
+  const resEntries = Object.entries(S.results || {}).filter(([, rows]) => rows && rows.length);
+  if (resWrap && resEntries.length) {
+    $("#resultsGrid").innerHTML = resEntries.map(([cls, rows]) => `
+      <div class="result-card">
+        <h4>${esc(cls)}</h4>
+        <table>
+          <thead><tr><th>Year</th><th>Appeared</th><th>Passed</th><th>Pass %</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td>${esc(r.year)}</td><td>${esc(r.appeared)}</td><td>${esc(r.passed)}</td><td><b>${esc(r.percent)}</b></td></tr>`).join("")}</tbody>
+        </table>
+      </div>`).join("");
+    resWrap.hidden = false;
+  }
 
   /* ---------- Map ---------- */
   const map = $("#mapFrame");

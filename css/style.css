@@ -476,3 +476,29 @@ button { font: inherit; cursor: pointer; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .enquiry-form { position: relative; }
 .enquiry-form button:disabled { opacity: .7; cursor: wait; transform: none; }
+
+/* ---------- Official crest, Hindi motto, board results ---------- */
+.brand-logo { width: auto; object-fit: contain; border-radius: 6px; }
+.f-logo { width: auto; height: 54px; object-fit: contain; background: #fff; border-radius: 8px; padding: 3px; }
+.hero-motto { letter-spacing: .02em; text-transform: none; font-size: 1.25rem; }
+[lang="hi"] { font-family: "Poppins", "Nirmala UI", "Mangal", "Noto Sans Devanagari", sans-serif; }
+.n-date i { font-size: 1.2rem; color: var(--accent-dark); }
+.results-wrap { margin-top: 40px; }
+.results-wrap > h3 { margin-bottom: 16px; }
+.results-wrap > h3 i { color: var(--accent-dark); margin-right: 8px; }
+.results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.result-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px 22px; }
+.result-card h4 { margin: 0 0 10px; color: var(--primary); }
+.result-card table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.result-card th, .result-card td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+.result-card th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+.result-card td b { color: var(--green); }
+.small-note a, .step p a { color: inherit; font-weight: 600; text-decoration: underline; }
+/* Real campus photo in the hero: drop the illustration, keep the info cards */
+.photo-hero .school-illustration { visibility: hidden; }
+.photo-hero .hero-bg.has-photo { background-position: center 40%; }
+.photo-hero .hero-bg.has-photo::after { background: linear-gradient(90deg, rgba(10,42,85,.94) 0%, rgba(10,42,85,.78) 42%, rgba(10,42,85,.15) 75%, rgba(10,42,85,.05) 100%); }
+@media (max-width: 1024px) {
+  .photo-hero .hero-art { display: none; }
+  .photo-hero .hero-bg.has-photo::after { background: linear-gradient(180deg, rgba(10,42,85,.88), rgba(10,42,85,.8)); }
+}
