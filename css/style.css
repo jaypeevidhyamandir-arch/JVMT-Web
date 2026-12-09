@@ -502,3 +502,9 @@ button { font: inherit; cursor: pointer; }
   .photo-hero .hero-art { display: none; }
   .photo-hero .hero-bg.has-photo::after { background: linear-gradient(180deg, rgba(10,42,85,.88), rgba(10,42,85,.8)); }
 }
+/* Founder */
+.founder-grid { grid-template-columns: 1fr 1.15fr; }
+.founder-photo { max-width: 560px; }
+.founder-photo img, .founder-photo .img-placeholder { aspect-ratio: 3 / 2; object-position: center top; }
+.founder-grid .principal-text blockquote { margin-top: 0; }
+@media (max-width: 1024px) { .founder-grid { grid-template-columns: 1fr; } }

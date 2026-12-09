@@ -270,7 +270,7 @@
     toTop.classList.toggle("show", y > 600);
     let current = "home";
     sections.forEach(s => { if (y + 140 >= s.offsetTop) current = s.id; });
-    const map = { principal: "about", vision: "about", activities: "academics", facilities: "academics", events: "notices" };
+    const map = { founder: "about", principal: "about", vision: "about", activities: "academics", facilities: "academics", events: "notices" };
     const target = "#" + (map[current] || current);
     links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === target));
   };
