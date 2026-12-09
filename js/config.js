@@ -57,7 +57,14 @@ const SCHOOL = {
     "assets/hero/5.jpg",
     "assets/hero/6.jpg"
   ],
-  heroInterval: 5,                              // seconds each photo stays on screen
+  heroInterval: 5,
+
+  /* Photos in the About section. They fade at the same speed as the cover. */
+  aboutImages: [
+    "assets/hero/1.jpg",
+    "assets/hero/2.jpg",
+    "assets/hero/4.jpg"
+  ],                              // seconds each photo stays on screen
 
   /* Key numbers (from the school's Mandatory Public Disclosure). */
   stats: [

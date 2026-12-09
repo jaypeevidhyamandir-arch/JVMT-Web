@@ -66,6 +66,24 @@
     }
   }
 
+  /* ---------- About photo slideshow ---------- */
+  const aboutPics = (S.aboutImages || []).filter(safeUrl);
+  const aboutFrame = $(".about-frame");
+  if (aboutFrame && aboutPics.length) {
+    aboutFrame.innerHTML = aboutPics.map((src, i) =>
+      `<img class="about-slide${i === 0 ? " active" : ""}" src="${esc(src)}" alt="Jaypee Vidya Mandir, Tomri campus"${i ? ' loading="lazy"' : ""}>`).join("");
+    const slides = $$(".about-slide", aboutFrame);
+    if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let cur = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        slides[cur].classList.remove("active");
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add("active");
+      }, Math.max(2, +S.heroInterval || 5) * 1000);
+    }
+  }
+
   /* ---------- Social icons ---------- */
   const socialIcons = { facebook: "fa-facebook-f", instagram: "fa-instagram", youtube: "fa-youtube" };
   const socialHtml = Object.entries(S.social || {})
@@ -85,7 +103,6 @@
   /* ---------- Principal ---------- */
   const P = S.principal || {};
   $("#principalName").textContent = P.name || "Principal";
-  $("#principalQual").textContent = P.qualification || "";
   $("#principalMessage").innerHTML = (P.message || []).map(p => `<p>${esc(p)}</p>`).join("");
   const pImg = $("#principalPhoto");
   if (pImg) {

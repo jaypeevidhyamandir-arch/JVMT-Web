@@ -500,11 +500,12 @@ button { font: inherit; cursor: pointer; }
 .photo-hero .hero-bg.has-photo::after { background: linear-gradient(90deg, rgba(10,42,85,.35) 0%, rgba(10,42,85,.18) 45%, rgba(10,42,85,.04) 70%, rgba(10,42,85,0) 100%); }
 .photo-hero .hero-text { position: relative; z-index: 0; text-shadow: 0 2px 4px rgba(0,0,0,.55), 0 3px 16px rgba(0,0,0,.45); }
 /* Dark, soft shade only behind the cover text */
-.photo-hero .hero-text::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -80px -140px; background: radial-gradient(ellipse at 40% 50%, rgba(8,30,62,.72) 0%, rgba(8,30,62,.55) 30%, rgba(8,30,62,.3) 52%, rgba(8,30,62,.1) 68%, rgba(8,30,62,0) 80%); filter: blur(28px); pointer-events: none; }
+.photo-hero .hero-text::before { content: ""; position: absolute; z-index: -1; inset: -90px -120px -80px -140px; background: radial-gradient(ellipse at 40% 50%, rgba(6,24,52,.9) 0%, rgba(6,24,52,.78) 32%, rgba(6,24,52,.5) 54%, rgba(6,24,52,.18) 70%, rgba(6,24,52,0) 82%); filter: blur(28px); pointer-events: none; }
 /* Wider cover area so the text sits further left on large screens */
 /* Wider layout for the top bar, header and cover so their text sits further left */
 @media (min-width: 1025px) {
-  .top-bar-inner.container, .header-inner.container, .photo-hero .hero-inner { width: min(1520px, 100% - 64px); }
+  .top-bar-inner.container, .header-inner.container, .photo-hero .hero-inner { width: min(1720px, 100% - 64px); }
+  .photo-hero .hero-inner { grid-template-columns: .85fr 1.15fr; }
 }
 @media (max-width: 1024px) {
   .photo-hero .hero-art { display: none; }
@@ -540,3 +541,7 @@ button { font: inherit; cursor: pointer; }
   .vm-text { padding: 36px 22px 48px; }
   .vm-block p { text-align: left; }
 }
+
+/* About photo slideshow */
+.about-frame .about-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease-in-out; }
+.about-frame .about-slide.active { opacity: 1; }
