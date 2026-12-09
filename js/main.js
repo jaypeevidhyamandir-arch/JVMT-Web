@@ -40,12 +40,30 @@
     if (img.complete && img.naturalWidth === 0) swap();
   });
 
-  /* ---------- Hero photo (optional) ---------- */
-  if (S.heroImage) {
+  /* ---------- Hero cover photos (crossfade slideshow) ---------- */
+  const heroPics = (S.heroImages || (S.heroImage ? [S.heroImage] : [])).filter(safeUrl);
+  if (heroPics.length) {
     const bg = $("#heroBg");
-    bg.style.backgroundImage = `url("${encodeURI(S.heroImage)}")`;
     bg.classList.add("has-photo");
     $("#home").classList.add("photo-hero");
+    const slides = heroPics.map((src, i) => {
+      const s = document.createElement("div");
+      s.className = "hero-slide" + (i === 0 ? " active" : "");
+      s.style.backgroundImage = `url("${encodeURI(src)}")`;
+      bg.appendChild(s);
+      return s;
+    });
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (slides.length > 1 && !still) {
+      let cur = 0;
+      const ms = Math.max(2, +S.heroInterval || 3) * 1000;
+      setInterval(() => {
+        if (document.hidden) return;
+        slides[cur].classList.remove("active");
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add("active");
+      }, ms);
+    }
   }
 
   /* ---------- Social icons ---------- */

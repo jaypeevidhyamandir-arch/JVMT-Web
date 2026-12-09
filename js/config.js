@@ -47,8 +47,17 @@ const SCHOOL = {
     ]
   },
 
-  /* Hero background photo (optional). Leave "" to use the illustration. */
-  heroImage: "assets/hero.jpg",
+  /* Cover photos at the top of the page. They fade from one to the next.
+     Leave the list empty to show the illustration instead. */
+  heroImages: [
+    "assets/hero/1.jpg",
+    "assets/hero/2.jpg",
+    "assets/hero/3.jpg",
+    "assets/hero/4.jpg",
+    "assets/hero/5.jpg",
+    "assets/hero.jpg"
+  ],
+  heroInterval: 3,                              // seconds each photo stays on screen
 
   /* Key numbers (from the school's Mandatory Public Disclosure). */
   stats: [

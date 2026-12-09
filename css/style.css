@@ -508,3 +508,9 @@ button { font: inherit; cursor: pointer; }
 .founder-photo img, .founder-photo .img-placeholder { aspect-ratio: 3 / 2; object-position: center top; }
 .founder-grid .principal-text blockquote { margin-top: 0; }
 @media (max-width: 1024px) { .founder-grid { grid-template-columns: 1fr; } }
+/* Hero cover slideshow: each photo fades into the next */
+.hero-bg.has-photo { background-image: none; }
+.hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.2s ease-in-out; }
+.hero-slide.active { opacity: 1; }
+.hero-bg.has-photo { z-index: 0; }  /* keeps the slides and their overlay behind the hero text */
+.hero-bg.has-photo::after { z-index: 1; }
