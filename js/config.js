@@ -57,7 +57,7 @@ const SCHOOL = {
     "assets/hero/5.jpg",
     "assets/hero/6.jpg"
   ],
-  heroInterval: 3,                              // seconds each photo stays on screen
+  heroInterval: 5,                              // seconds each photo stays on screen
 
   /* Key numbers (from the school's Mandatory Public Disclosure). */
   stats: [
