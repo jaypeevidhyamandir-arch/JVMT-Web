@@ -497,10 +497,11 @@ button { font: inherit; cursor: pointer; }
 /* Real campus photo in the hero: drop the illustration, keep the info cards */
 .photo-hero .school-illustration { visibility: hidden; }
 .photo-hero .hero-bg.has-photo { background-position: center 40%; }
-.photo-hero .hero-bg.has-photo::after { background: linear-gradient(90deg, rgba(10,42,85,.94) 0%, rgba(10,42,85,.78) 42%, rgba(10,42,85,.15) 75%, rgba(10,42,85,.05) 100%); }
+.photo-hero .hero-bg.has-photo::after { background: linear-gradient(90deg, rgba(10,42,85,.72) 0%, rgba(10,42,85,.5) 42%, rgba(10,42,85,.08) 72%, rgba(10,42,85,0) 100%); }
+.photo-hero .hero-text { text-shadow: 0 2px 12px rgba(0,0,0,.45); }
 @media (max-width: 1024px) {
   .photo-hero .hero-art { display: none; }
-  .photo-hero .hero-bg.has-photo::after { background: linear-gradient(180deg, rgba(10,42,85,.88), rgba(10,42,85,.8)); }
+  .photo-hero .hero-bg.has-photo::after { background: linear-gradient(180deg, rgba(10,42,85,.62), rgba(10,42,85,.55)); }
 }
 /* Founder */
 .founder-grid { grid-template-columns: 1fr 1.15fr; }
