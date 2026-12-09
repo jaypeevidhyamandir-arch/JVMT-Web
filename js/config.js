@@ -55,7 +55,7 @@ const SCHOOL = {
     "assets/hero/3.jpg",
     "assets/hero/4.jpg",
     "assets/hero/5.jpg",
-    "assets/hero.jpg"
+    "assets/hero/6.jpg"
   ],
   heroInterval: 3,                              // seconds each photo stays on screen
 

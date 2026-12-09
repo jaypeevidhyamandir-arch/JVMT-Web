@@ -28,7 +28,7 @@ Any field left `""` is hidden automatically, so nothing shows as blank.
 | `assets/about.jpg` | About section (landscape) |
 | `assets/principal.jpg` | Principal's photo (portrait) |
 | `assets/gallery/1.jpg` … `8.jpg` | Gallery (captions are set in config.js) |
-| `assets/hero.jpg` (optional) | Set `heroImage: "assets/hero.jpg"` to use a campus photo in the banner |
+| `assets/hero/1.jpg` … `6.jpg` | Cover slideshow photos, listed in `heroImages` in `js/config.js` (`heroInterval` = seconds per photo) |
 
 Until a photo is added, a neat placeholder is shown instead.
 
