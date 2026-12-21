@@ -47,6 +47,41 @@ const SCHOOL = {
     ]
   },
 
+  /* Teachers and staff, in the order the cards appear.
+     Put each photo in assets/teachers/ and write its path in photo: "".
+     Without a photo the card shows a plain outline. */
+  teachers: [
+    { name: "Mrs. Nive Agarwal", role: "PGT Accounts", qualification: "M.Com., B.Ed.", photo: "assets/teachers/nive-agarwal.jpg" },
+    { name: "Mr. Jitendra Kumar Bhardwaj", role: "PGT Physics", qualification: "M.Sc., B.Ed.", photo: "" },
+    { name: "Ms. Dipti Sharma", role: "PGT Hindi & Sanskrit", qualification: "M.A., B.Ed.", photo: "assets/teachers/dipti-sharma.jpg" },
+    { name: "Mr. Sandeep Kumar", role: "PGT Maths", qualification: "M.A. (Mathematics), B.Ed.", photo: "" },
+    { name: "Mr. C.P. Singh", role: "PGT Chemistry", qualification: "M.Sc. (Chemistry), M.A. (Education), B.Ed., Pre-Ph.D. course", photo: "assets/teachers/c-p-singh.jpg" },
+    { name: "Mr. Jitesh Kumar", role: "PGT Economics", qualification: "M.Com., MBA, M.A. (Economics), B.Ed.", photo: "assets/teachers/jitesh-kumar.jpg" },
+    { name: "Mr. Lalit Kumar", role: "PGT Biology", qualification: "M.Sc. (Botany), B.Ed., PG Diploma in Biotechnology", photo: "" },
+    { name: "Mr. Subhash Chandra Sharma", role: "PGT English", qualification: "M.A., B.Ed.", photo: "" },
+    { name: "Mr. Manish Choudhary", role: "PGT Physical Education", qualification: "B.Sc. (Health & Physical Education), M.P.Ed.", photo: "assets/teachers/manish-choudhary.jpg" },
+    { name: "Mr. Nishant Kumar Sharma", role: "Accountant", qualification: "B.Com., PGDCA, M.Com.", photo: "assets/teachers/nishant-kumar-sharma.jpg" },
+    { name: "Mr. Pramod Kumar Kharwar", role: "TGT Arts", qualification: "M.F.A. (Painting)", photo: "assets/teachers/pramod-kumar-kharwar.jpg" },
+    { name: "Mrs. Pooja Sharma", role: "TGT Hindi", qualification: "M.A., B.Ed.", photo: "assets/teachers/pooja-sharma.jpg" },
+    { name: "Ms. Rachna Agarwal", role: "TGT Music", qualification: "M.A. (Music Vocal), B.Ed.", photo: "assets/teachers/rachna-agarwal.jpg" },
+    { name: "Mr. Som Kumar", role: "TGT Social Studies", qualification: "M.A., B.Ed.", photo: "" },
+    { name: "Mr. Brajesh Kumar", role: "TGT Maths", qualification: "M.Sc., B.Ed.", photo: "assets/teachers/brajesh-kumar.jpg" },
+    { name: "Mr. Yogesh Kumar", role: "TGT Computer", qualification: "B.Tech. (CSE)", photo: "" },
+    { name: "Mr. Nikhilesh Kumar Gupta", role: "TGT PTI", qualification: "B.P.Ed.", photo: "assets/teachers/nikhilesh-kumar-gupta.jpg" },
+    { name: "Mauryesh Sharma", role: "TGT English", qualification: "Mass Media and Communication (America), M.A. (English)", photo: "" },
+    { name: "Mrs. Leena Bhati", role: "PRT English", qualification: "M.A., B.Ed.", photo: "assets/teachers/leena-bhati.jpg" },
+    { name: "Ms. Rekha Gupta", role: "PRT Social Studies", qualification: "B.Sc. (PCM), M.A. (History), B.Ed., BTC", photo: "" },
+    { name: "Mr. Parvendra Kr Mathuria", role: "PRT Hindi", qualification: "M.A., B.Ed.", photo: "assets/teachers/parvendra-kr-mathuria.jpg" },
+    { name: "Mr. Sandeep Kumar", role: "PRT Maths", qualification: "M.Sc. (Mathematics), B.Ed., D.El.Ed.", photo: "" },
+    { name: "Mr. Dipesh Kumar", role: "PRT Maths", qualification: "B.Sc., B.Ed.", photo: "assets/teachers/dipesh-kumar.jpg" },
+    { name: "Ms. Antisha", role: "TGT Science", qualification: "M.Sc. (Chemistry), B.Ed.", photo: "assets/teachers/antisha.jpg" },
+    { name: "Mrs. Anuja Chaudhary", role: "Mother Teacher", qualification: "M.A., NTT", photo: "" },
+    { name: "Ms. Soniya", role: "Mother Teacher", qualification: "M.Com., NTT", photo: "assets/teachers/soniya.jpg" },
+    { name: "Mr. Chahit Chuahn", role: "Office Assistant", qualification: "BCA (Hons.)", photo: "assets/teachers/chahit-chuahn.jpg" },
+    { name: "Ms. Karishma", role: "Mother Teacher", qualification: "M.A., B.Ed.", photo: "assets/teachers/karishma.jpg" },
+    { name: "Mrs. Himani", role: "Mother Teacher", qualification: "", photo: "assets/teachers/himani.jpg" }
+  ],
+
   /* Cover photos at the top of the page. They fade from one to the next.
      Leave the list empty to show the illustration instead. */
   heroImages: [

@@ -111,6 +111,79 @@
     if (P.photo) { pImg.addEventListener("error", noPhoto, { once: true }); pImg.src = P.photo; } else noPhoto();
   }
 
+  /* ---------- Teachers: swipeable cards ---------- */
+  const teachers = (S.teachers || []).filter(t => t.name);
+  if (teachers.length) {
+    const stage = $("#tStage"), count = $("#tCount"), n = teachers.length;
+    $("#teachers").hidden = false;
+    const person = '<svg viewBox="0 0 210 220" aria-hidden="true"><circle cx="105" cy="82" r="44"/><path d="M14 220c4-58 42-84 91-84s87 26 91 84z"/></svg>';
+    stage.innerHTML = teachers.map(t => `
+      <article class="t-card">
+        <div class="t-photo">${safeUrl(t.photo) ? `<img src="${esc(safeUrl(t.photo))}" alt="${esc(t.name)}" loading="lazy" draggable="false">` : person}</div>
+        <div class="t-info"><h3>${esc(t.name)}</h3><p class="t-role">${esc(t.role)}</p><p class="t-qual">${esc(t.qualification)}</p></div>
+      </article>`).join("");
+    const cards = $$(".t-card", stage);
+    $$("img", stage).forEach(img => img.addEventListener("error", () => { img.parentElement.innerHTML = person; }, { once: true }));
+    let pos = 0;                                   // fractional while dragging
+    const mod = v => ((v % n) + n) % n;
+    const gap = () => Math.min(330, Math.max(150, stage.clientWidth * .26));
+    function render() {
+      const g = gap(), cur = mod(Math.round(pos));
+      cards.forEach((c, i) => {
+        let d = mod(i - pos); if (d > n / 2) d -= n;   // shortest way round, so the row loops
+        const a = Math.abs(d);
+        c.style.transform = `translateX(${d * g}px) translateZ(${-a * 130}px) rotateY(${Math.max(-1, Math.min(1, d)) * -24}deg) scale(${1 - Math.min(a, 3) * .07})`;
+        c.style.opacity = a > 2.5 ? 0 : 1 - a * .22;
+        c.style.filter = a < .05 ? "none" : `blur(${Math.min(a, 2) * 1.8}px)`;
+        c.style.zIndex = 100 - Math.round(a * 10);
+        c.style.pointerEvents = a > 2.5 ? "none" : "";
+        c.classList.toggle("active", i === cur);
+        c.setAttribute("aria-hidden", i !== cur);
+      });
+      const label = `${cur + 1} / ${n}`;
+      if (count.textContent !== label) count.textContent = label;
+    }
+    const go = d => { pos = Math.round(pos) + d; render(); };
+    $("#tPrev").addEventListener("click", () => go(-1));
+    $("#tNext").addEventListener("click", () => go(1));
+    stage.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); }
+    });
+    let drag = null, moved = false;
+    stage.addEventListener("pointerdown", e => {
+      if (e.button) return;
+      moved = false; drag = { id: e.pointerId, x: e.clientX, start: Math.round(pos), lx: e.clientX, lt: e.timeStamp, v: 0 };
+    });
+    stage.addEventListener("pointermove", e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x;
+      if (!moved) { if (Math.abs(dx) < 6) return; moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add("dragging"); }
+      const dt = e.timeStamp - drag.lt; if (dt > 0) drag.v = (e.clientX - drag.lx) / dt;
+      drag.lx = e.clientX; drag.lt = e.timeStamp;
+      pos = drag.start - dx / gap(); render();
+    });
+    const end = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (moved) {
+        stage.classList.remove("dragging"); void stage.offsetWidth;
+        let to = Math.round(pos);
+        if (to === drag.start && Math.abs(drag.v) > .35) to -= Math.sign(drag.v);   // quick flick
+        pos = to; render();
+      }
+      drag = null;
+    };
+    stage.addEventListener("pointerup", end);
+    stage.addEventListener("pointercancel", end);
+    stage.addEventListener("click", e => {          // tap a side card to bring it forward
+      if (moved) { moved = false; return; }
+      const i = cards.indexOf(e.target.closest(".t-card")); if (i < 0) return;
+      let d = mod(i - Math.round(pos)); if (d > n / 2) d -= n;
+      if (d) go(d);
+    });
+    window.addEventListener("resize", render);
+    render();
+  }
+
   /* ---------- Notices, ticker & events ---------- */
   const notices = (S.notices || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   const isNew = d => { const x = parseDate(d); return x && (Date.now() - x) / 864e5 <= 14; };
@@ -305,7 +378,7 @@
     toTop.classList.toggle("show", y > 600);
     let current = "home";
     sections.forEach(s => { if (y + 140 >= s.offsetTop) current = s.id; });
-    const map = { founder: "about", principal: "about", vision: "about", activities: "academics", facilities: "academics", events: "notices" };
+    const map = { founder: "about", principal: "about", vision: "about", teachers: "about", activities: "academics", facilities: "academics", events: "notices" };
     const target = "#" + (map[current] || current);
     links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === target));
   };
