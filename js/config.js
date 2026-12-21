@@ -51,6 +51,7 @@ const SCHOOL = {
      Put each photo in assets/teachers/ and write its path in photo: "".
      Without a photo the card shows a plain outline. */
   teachers: [
+    { name: "Mr. Manish Choudhary", role: "PGT Physical Education", qualification: "B.Sc. (Health & Physical Education), M.P.Ed.", photo: "assets/teachers/manish-choudhary.jpg" },
     { name: "Mrs. Nive Agarwal", role: "PGT Accounts", qualification: "M.Com., B.Ed.", photo: "assets/teachers/nive-agarwal.jpg" },
     { name: "Mr. Jitendra Kumar Bhardwaj", role: "PGT Physics", qualification: "M.Sc., B.Ed.", photo: "" },
     { name: "Ms. Dipti Sharma", role: "PGT Hindi & Sanskrit", qualification: "M.A., B.Ed.", photo: "assets/teachers/dipti-sharma.jpg" },
@@ -59,7 +60,6 @@ const SCHOOL = {
     { name: "Mr. Jitesh Kumar", role: "PGT Economics", qualification: "M.Com., MBA, M.A. (Economics), B.Ed.", photo: "assets/teachers/jitesh-kumar.jpg" },
     { name: "Mr. Lalit Kumar", role: "PGT Biology", qualification: "M.Sc. (Botany), B.Ed., PG Diploma in Biotechnology", photo: "" },
     { name: "Mr. Subhash Chandra Sharma", role: "PGT English", qualification: "M.A., B.Ed.", photo: "" },
-    { name: "Mr. Manish Choudhary", role: "PGT Physical Education", qualification: "B.Sc. (Health & Physical Education), M.P.Ed.", photo: "assets/teachers/manish-choudhary.jpg" },
     { name: "Mr. Nishant Kumar Sharma", role: "Accountant", qualification: "B.Com., PGDCA, M.Com.", photo: "assets/teachers/nishant-kumar-sharma.jpg" },
     { name: "Mr. Pramod Kumar Kharwar", role: "TGT Arts", qualification: "M.F.A. (Painting)", photo: "assets/teachers/pramod-kumar-kharwar.jpg" },
     { name: "Mrs. Pooja Sharma", role: "TGT Hindi", qualification: "M.A., B.Ed.", photo: "assets/teachers/pooja-sharma.jpg" },
@@ -77,7 +77,7 @@ const SCHOOL = {
     { name: "Ms. Antisha", role: "TGT Science", qualification: "M.Sc. (Chemistry), B.Ed.", photo: "assets/teachers/antisha.jpg" },
     { name: "Mrs. Anuja Chaudhary", role: "Mother Teacher", qualification: "M.A., NTT", photo: "" },
     { name: "Ms. Soniya", role: "Mother Teacher", qualification: "M.Com., NTT", photo: "assets/teachers/soniya.jpg" },
-    { name: "Mr. Chahit Chuahn", role: "Office Assistant", qualification: "BCA (Hons.)", photo: "assets/teachers/chahit-chuahn.jpg" },
+    { name: "Mr. Chahit Chauhan", role: "Office Assistant", qualification: "BCA (Hons.)", photo: "assets/teachers/chahit-chauhan.jpg" },
     { name: "Ms. Karishma", role: "Mother Teacher", qualification: "M.A., B.Ed.", photo: "assets/teachers/karishma.jpg" },
     { name: "Mrs. Himani", role: "Mother Teacher", qualification: "", photo: "assets/teachers/himani.jpg" }
   ],
