@@ -154,37 +154,81 @@ const SCHOOL = {
   /* CBSE board results (from the Mandatory Public Disclosure). */
   results: {
     "Class X": [
-      { year: "2024-25", appeared: 31, passed: 31, percent: "100%" },
-      { year: "2023-24", appeared: 30, passed: 30, percent: "100%" },
-      { year: "2022-23", appeared: 24, passed: 24, percent: "100%" }
+      { year: "2024-25", registered: 31, passed: 31, percent: "100%" },
+      { year: "2023-24", registered: 30, passed: 30, percent: "100%" },
+      { year: "2022-23", registered: 24, passed: 24, percent: "100%" },
+      { year: "2021-22", registered: 34, passed: 34, percent: "100%" },
+      { year: "2020-21", registered: 120, passed: 120, percent: "100%" },
+      { year: "2019-20", registered: 78, passed: 78, percent: "100%" },
+      { year: "2018-19", registered: 38, passed: 38, percent: "100%" },
+      { year: "2017-18", registered: 29, passed: 29, percent: "100%" }
     ],
     "Class XII": [
-      { year: "2024-25", appeared: 36, passed: 36, percent: "100%" },
-      { year: "2023-24", appeared: 48, passed: 47, percent: "97.12%" },
-      { year: "2022-23", appeared: 41, passed: 39, percent: "95.12%" }
+      { year: "2024-25", registered: 36, passed: 36, percent: "100%" },
+      { year: "2023-24", registered: 48, passed: 47, percent: "97.12%" },
+      { year: "2022-23", registered: 41, passed: 39, percent: "95.12%" },
+      { year: "2021-22", registered: 28, passed: 28, percent: "100%" },
+      { year: "2020-21", registered: 43, passed: 43, percent: "100%" },
+      { year: "2019-20", registered: 40, passed: 33, percent: "82.50%" }
     ]
   },
 
-  /* CBSE Mandatory Public Disclosure — documents on the school's official website. */
-  disclosure: [
-    { title: "Copy of Affiliation Letter",                     link: OFFICIAL + "downloads/Extension%20of%20Affiliation.pdf" },
-    { title: "Copy of Trust Registration",                     link: OFFICIAL + "downloads/Kamla%20Sharma%20Trust_Renewal%20Registration.pdf" },
-    { title: "Copy of No Objection Certificate (NOC)",         link: OFFICIAL + "downloads/Manyta_Papers.pdf" },
-    { title: "Upgradation to Senior Secondary",                link: OFFICIAL + "upgradation%20to%20senior%20secondary.pdf" },
-    { title: "Copy of Recognition Certificate",                link: OFFICIAL + "recognition.pdf" },
-    { title: "Building Safety Certificate (as per NBC)",       link: OFFICIAL + "buildingcertificate.pdf" },
-    { title: "Fire Safety Certificate",                        link: OFFICIAL + "Fire%20Safety%20Certificate.jpeg" },
-    { title: "DEO Certificate",                                link: OFFICIAL + "DIOS.pdf" },
-    { title: "Water, Health & Sanitation Certificate",         link: OFFICIAL + "Safe%20Drinking%20and%20Sanitary%20Condition%20Certificate.jpeg" },
-    { title: "Extension of Affiliation",                       link: OFFICIAL + "Extension%20of%20Affiliation1.pdf" },
-    { title: "Land Certificate",                               link: OFFICIAL + "Land_Certificate_JVM_Tomri.pdf" },
-    { title: "Affidavit by Principal",                         link: OFFICIAL + "Affidavit%20By%20Principal.pdf" },
-    { title: "No Aid Grant Certificate",                       link: OFFICIAL + "No%20Aid%20Grant%20Certificate.pdf" },
-    { title: "No Relation Certificate",                        link: OFFICIAL + "No%20Relation%20Certificate.pdf" },
-    { title: "Fee Structure of the School",                    link: OFFICIAL + "fee.pdf" },
-    { title: "Annual Academic Calendar",                       link: OFFICIAL + "AC22.pdf" },
-    { title: "School Management Committee (SMC)",              link: OFFICIAL + "downloads/SMC.pdf" },
-    { title: "Parents Teachers Association (PTA) Members",     link: OFFICIAL + "PTA.pdf" },
-    { title: "Last Three Years' Board Examination Results",    link: OFFICIAL + "RESULT.jpg" }
-  ]
+  /* CBSE Mandatory Public Disclosure, sections A to E, copied from
+     jaypeeschools-jvmtomri.edu.in/downloads/Disclosure.html
+     Section A also uses the name, numbers, email and phone at the top of this file.
+     A value left as "" shows "To be updated". */
+  disclosure: {
+    address: "Village Tomri, Post Office Behra, Dist. Bulandshahr, 203407",
+    documents: [
+      { title: "Copy of Affiliation Letter", link: OFFICIAL + "downloads/Extension%20of%20Affiliation.pdf" },
+      { title: "Copy of Trust", link: OFFICIAL + "downloads/Kamla%20Sharma%20Trust_Renewal%20Registration.pdf" },
+      { title: "Copy of NOC", link: OFFICIAL + "downloads/Manyta_Papers.pdf" },
+      { title: "Upgradation to Senior Secondary", link: OFFICIAL + "upgradation%20to%20senior%20secondary.pdf" },
+      { title: "Copy of Recognition Certificate", link: OFFICIAL + "recognition.pdf" },
+      { title: "Copy of Building Safety Certificate as per NBC", link: OFFICIAL + "downloads/buildingcertificate.pdf" },
+      { title: "Copy of Fire Safety Certificate", link: OFFICIAL + "downloads/Fire%20Safety%20Certificate.jpeg" },
+      { title: "Copy of DEO Certificate", link: OFFICIAL + "downloads/DIOS.pdf" },
+      { title: "Copy of Valid Water, Health and Sanitation Certificate", link: OFFICIAL + "Safe%20Drinking%20and%20Sanitary%20Condition%20Certificate.jpeg" },
+      { title: "Extension of Affiliation", link: OFFICIAL + "Extension%20of%20Affiliation1.pdf" },
+      { title: "Land Certificate", link: OFFICIAL + "Land_Certificate_JVM_Tomri.pdf" },
+      { title: "Affidavit by Principal", link: OFFICIAL + "Affidavit%20By%20Principal.pdf" },
+      { title: "No Aid Grant Certificate", link: OFFICIAL + "No%20Aid%20Grant%20Certificate.pdf" },
+      { title: "No Relation Certificate", link: OFFICIAL + "No%20Relation%20Certificate.pdf" }
+    ],
+    academics: [
+      { title: "Fee Structure of School", link: OFFICIAL + "fee.pdf" },
+      { title: "Annual Academic Calendar", link: OFFICIAL + "AC22.pdf" },
+      { title: "List of School Management Committee", link: OFFICIAL + "../ManagingCommittee.html" },
+      { title: "List of Parents Teachers Association Members", link: OFFICIAL + "PTA.pdf" },
+      { title: "Last Three-Year Result of the Board Examination", link: OFFICIAL + "downloads/RESULT.jpg" },
+      { title: "School Management Committee", link: OFFICIAL + "downloads/SMC.pdf" }
+    ],
+    staff: [
+      { label: "Principal", value: "01" },
+      { label: "Total number of teachers", value: "26" },
+      { label: "PGT", value: "10", sub: true },
+      { label: "TGT", value: "09", sub: true },
+      { label: "PRT", value: "05", sub: true },
+      { label: "Teachers section ratio", value: "1:40" },
+      { label: "Details of special educator", value: "" },
+      { label: "Details of counsellor and wellness teacher", value: "" }
+    ],
+    infrastructure: [
+      { label: "Total campus area of the school", value: "18630 sq. m" },
+      { label: "Class rooms", value: "18 rooms, 52.95 sq. m each" },
+      { label: "Laboratories, including computer lab", value: [
+        "Total 6 labs",
+        "Composite Science Lab: 52.95 sq. m",
+        "Mathematics Lab: 25.95 sq. m",
+        "Computer Lab: 164.11 sq. m",
+        "Biology Lab: 63.36 sq. m",
+        "Chemistry Lab: 63.36 sq. m",
+        "Physics Lab: 100.33 sq. m"
+      ] },
+      { label: "Internet facility", value: "Yes" },
+      { label: "Number of girls' toilets", value: "4" },
+      { label: "Number of boys' toilets", value: "6" },
+      { label: "YouTube video of the inspection of the school's infrastructure", value: "NA" }
+    ]
+  }
 };

@@ -253,38 +253,43 @@
     if (e.key === "ArrowRight") step(1);
   });
 
-  /* ---------- Public disclosure ---------- */
-  const info = [
-    ["Name of the School", `${S.name}, ${S.campus}`],
-    ["Affiliation No.", S.affiliationNo],
-    ["School Code", S.schoolCode],
-    ["Complete Address", S.address],
-    ["Principal", [P.name, P.qualification].filter(Boolean).join(" — ")],
-    ["School Email", S.email],
-    ["Contact Number", S.phone]
-  ];
-  $("#generalInfo").innerHTML = info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v ? esc(v) : '<span class="muted">To be updated</span>'}</dd></div>`).join("");
-  $("#disclosureList").innerHTML = (S.disclosure || []).map((d, i) => {
+  /* ---------- Public disclosure (CBSE sections A to E) ---------- */
+  const D = S.disclosure || {};
+  const cell = v => {
+    const lines = [].concat(v || []).filter(Boolean);
+    return lines.length ? lines.map(esc).join("<br>") : '<span class="muted">To be updated</span>';
+  };
+  const infoRows = rows => rows.map(r => `<div${r.sub ? ' class="sub"' : ""}><dt>${esc(r.label)}</dt><dd>${cell(r.value)}</dd></div>`).join("");
+  const docRows = docs => docs.map((d, i) => {
     const link = safeUrl(d.link);
+    const icon = /\.pdf$/i.test(link) ? "fa-file-pdf" : /\.(jpe?g|png)$/i.test(link) ? "fa-file-image" : "fa-file-lines";
     return `<li><span class="d-num">${i + 1}</span><span class="d-title">${esc(d.title)}</span>${link
-      ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="d-view"><i class="fa-solid fa-file-pdf"></i> View</a>`
+      ? `<a href="${esc(link)}" target="_blank" rel="noopener" class="d-view" aria-label="View ${esc(d.title)}"><i class="fa-solid ${icon}"></i> View</a>`
       : '<span class="d-pending">To be uploaded</span>'}</li>`;
   }).join("");
+  $("#generalInfo").innerHTML = infoRows([
+    { label: "Name of the School", value: `${S.name}, ${S.campus}` },
+    { label: "Affiliation No.", value: S.affiliationNo },
+    { label: "School Code", value: S.schoolCode },
+    { label: "Complete Address with Pin Code", value: D.address || S.address },
+    { label: "Principal Name & Qualification", value: [P.name, P.qualification].filter(Boolean).join(", ") },
+    { label: "School Email ID", value: S.email },
+    { label: "Contact Details", value: S.phone }
+  ]);
+  $("#disclosureList").innerHTML = docRows(D.documents || []);
+  $("#academicsList").innerHTML = docRows(D.academics || []);
+  $("#staffInfo").innerHTML = infoRows(D.staff || []);
+  $("#infraInfo").innerHTML = infoRows(D.infrastructure || []);
 
   /* ---------- Board results ---------- */
-  const resWrap = $("#resultsWrap");
-  const resEntries = Object.entries(S.results || {}).filter(([, rows]) => rows && rows.length);
-  if (resWrap && resEntries.length) {
-    $("#resultsGrid").innerHTML = resEntries.map(([cls, rows]) => `
+  $("#resultsGrid").innerHTML = Object.entries(S.results || {}).filter(([, rows]) => rows && rows.length).map(([cls, rows]) => `
       <div class="result-card">
-        <h4>${esc(cls)}</h4>
+        <h4>Results: ${esc(cls)}</h4>
         <table>
-          <thead><tr><th>Year</th><th>Appeared</th><th>Passed</th><th>Pass %</th></tr></thead>
-          <tbody>${rows.map(r => `<tr><td>${esc(r.year)}</td><td>${esc(r.appeared)}</td><td>${esc(r.passed)}</td><td><b>${esc(r.percent)}</b></td></tr>`).join("")}</tbody>
+          <thead><tr><th>Year</th><th>Registered</th><th>Passed</th><th>Pass %</th></tr></thead>
+          <tbody>${rows.map(r => `<tr><td>${esc(r.year)}</td><td>${esc(r.registered)}</td><td>${esc(r.passed)}</td><td><b>${esc(r.percent)}</b></td></tr>`).join("")}</tbody>
         </table>
       </div>`).join("");
-    resWrap.hidden = false;
-  }
 
   /* ---------- Map ---------- */
   const map = $("#mapFrame");

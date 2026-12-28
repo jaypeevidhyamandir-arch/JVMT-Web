@@ -574,3 +574,24 @@ button { font: inherit; cursor: pointer; }
   .t-info { height:180px; }
 }
 @media (prefers-reduced-motion:reduce) { .t-card { transition:none; } }
+
+/* ---------- Public disclosure: sections A to E ---------- */
+#disclosure .disclosure-wrap { grid-template-columns: 1fr 1fr; }
+#disclosure .general-info dl > div { grid-template-columns: minmax(150px, 42%) 1fr; }
+.disclosure-wide { margin-bottom: 26px; }
+.disclosure-wide > ul, .disclosure-wide > dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+.disclosure-wide .results-grid { margin-top: 26px; align-items: start; }
+.disclosure-wide .result-card { border: 1px solid var(--line); box-shadow: none; }
+#disclosure .result-card td { white-space: nowrap; }
+.general-info .sub dt { padding-left: 18px; }
+.general-info dd { overflow-wrap: anywhere; }
+@media (max-width: 1024px) { #disclosure .disclosure-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .disclosure-wide > ul, .disclosure-wide > dl { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  #disclosure .general-info, #disclosure .doc-list { padding: 22px 16px; }
+  #disclosure .general-info dl > div { grid-template-columns: 44% 1fr; gap: 12px; }
+  .disclosure-wide .results-grid { grid-template-columns: 1fr; }
+  .disclosure-wide .result-card { padding: 16px 10px; }
+  #disclosure .result-card th { font-size: .68rem; letter-spacing: 0; }
+  #disclosure .result-card th, #disclosure .result-card td { padding: 8px 4px; }
+}
