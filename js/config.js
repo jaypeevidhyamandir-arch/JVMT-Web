@@ -127,8 +127,29 @@ const SCHOOL = {
     { date: "2027-01-26", title: "Republic Day Celebration", place: "School Campus" }
   ],
 
-  /* Gallery — photos from the school's official website, in assets/gallery/ */
+  /* Gallery — photos in assets/gallery/, shown in this order.
+     Newest photos first, then the ones from the school's official website. */
   gallery: [
+    { src: "assets/gallery/maths-lab-1.webp", caption: "Maths Lab", category: "academics" },
+    { src: "assets/gallery/maths-lab-2.webp", caption: "Learning Cubic Graphs in the Maths Lab", category: "academics" },
+    { src: "assets/gallery/chemistry-lab.webp", caption: "Chemistry Lab", category: "academics" },
+    { src: "assets/gallery/library-1.webp", caption: "Reading Together in the Library", category: "academics" },
+    { src: "assets/gallery/library-2.webp", caption: "School Library", category: "academics" },
+    { src: "assets/gallery/library-3.webp", caption: "Library Time", category: "academics" },
+    { src: "assets/gallery/computer-lab.webp", caption: "Computer Lab", category: "academics" },
+    { src: "assets/gallery/yoga-session.webp", caption: "Yoga Session", category: "sports" },
+    { src: "assets/gallery/physical-education.webp", caption: "Physical Education on the Ground", category: "sports" },
+    { src: "assets/gallery/football-ground.webp", caption: "Football on the School Ground", category: "sports" },
+    { src: "assets/gallery/digital-learning.webp", caption: "Digital Learning", category: "academics" },
+    { src: "assets/gallery/main-gate.webp", caption: "Main Gate", category: "campus" },
+    { src: "assets/gallery/school-entrance.webp", caption: "School Entrance", category: "campus" },
+    { src: "assets/gallery/early-years.webp", caption: "Early Years Classroom", category: "academics" },
+    { src: "assets/gallery/campus-ground.webp", caption: "School Building and Ground", category: "campus" },
+    { src: "assets/gallery/medal-winners.jpg", caption: "Medal and Certificate Winners", category: "events" },
+    { src: "assets/gallery/spell-bee-1.jpg", caption: "Spell Bee Competition", category: "events" },
+    { src: "assets/gallery/investiture-1.jpg", caption: "Investiture Ceremony: School Captains", category: "events" },
+    { src: "assets/gallery/investiture-2.jpg", caption: "Investiture Ceremony: Student Council", category: "events" },
+    { src: "assets/gallery/spell-bee-2.jpg", caption: "Inter-House Spell Bee Competition 2026-27", category: "events" },
     { src: "assets/gallery/1.jpg",  caption: "Our School Building",            category: "campus" },
     { src: "assets/gallery/2.jpg",  caption: "Computer Lab",                   category: "academics" },
     { src: "assets/gallery/3.jpg",  caption: "Sports Day Winners",             category: "sports" },
