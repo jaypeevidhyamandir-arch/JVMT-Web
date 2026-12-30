@@ -79,7 +79,7 @@ function signed_in() {
     return $a && isset($_SESSION['stamp']) && hash_equals($a['stamp'], $_SESSION['stamp']) && $_SESSION['until'] > time();
 }
 function make_account($user, $pass) {
-    if (!preg_match('/^[a-z0-9._-]{3,40}$/', $user)) fail(422, 'Username: 3 to 40 letters or numbers, without spaces.');
+    if (!preg_match('/^[a-z0-9._@-]{3,40}$/', $user)) fail(422, 'Username: 3 to 40 characters, only letters, numbers and . _ - @');
     if (strlen($pass) < 8) fail(422, 'The password must have at least 8 characters.');
     if (strlen($pass) > 72) fail(422, 'The password is too long.');
     $acc = ['user' => $user, 'hash' => password_hash($pass, PASSWORD_DEFAULT), 'stamp' => bin2hex(random_bytes(16))];
