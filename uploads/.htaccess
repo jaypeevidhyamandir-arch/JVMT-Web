@@ -1,0 +1,11 @@
+# Only photos and PDFs live here. Never run anything as a program.
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php\d*|phtml|phar|cgi|pl|py|sh|html?|svg)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+  </IfModule>
+</FilesMatch>

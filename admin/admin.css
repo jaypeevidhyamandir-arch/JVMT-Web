@@ -33,14 +33,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--navy); outl
 .login-box { width: 100%; max-width: 420px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px; }
 .login-box > img { display: block; object-fit: contain; margin-bottom: 12px; }
 .login-box h1 { font-size: 24px; font-weight: 600; }
-.login-box > label { margin-top: 20px; }
+.login-box > label { margin-top: 16px; }
+.login-box .btn.wide { margin-top: 18px; }
 .login-box .check { display: flex; gap: 8px; align-items: center; margin: 12px 0 0; font-weight: 400; }
 .check input { width: 18px; height: 18px; }
 .login-box .error:not(:empty) { margin-top: 10px; }
-.login-box details { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
-summary { cursor: pointer; font-weight: 500; }
-.login-box ol { padding-left: 20px; margin: 10px 0; }
-.login-box li { margin-bottom: 6px; }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-bottom: 1px solid var(--line); }
 .top img { object-fit: contain; }
@@ -87,6 +84,13 @@ summary { cursor: pointer; font-weight: 500; }
 .pic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .link-row { display: flex; gap: 8px; }
 .link-row input { min-width: 0; }
+
+dialog { width: min(400px, calc(100% - 32px)); border: 0; border-radius: 14px; padding: 24px; color: var(--ink); }
+dialog::backdrop { background: rgba(10,42,85,.55); }
+dialog h2 { font-size: 19px; font-weight: 600; }
+dialog label { margin-top: 14px; }
+dialog .pic-actions { margin-top: 18px; }
+#codeBox, #setupNote { margin-top: 16px; }
 
 .bar { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 20px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); background: var(--navy-dark); color: #fff; }
 .bar span { margin-right: 8px; }

@@ -1,3 +1,11 @@
 Thumbs.db
 .DS_Store
 *.log
+
+# Created on the hosting, never in the repository
+/data/
+/uploads/*
+!/uploads/.htaccess
+/admin/private/*
+!/admin/private/.htaccess
+/website.zip

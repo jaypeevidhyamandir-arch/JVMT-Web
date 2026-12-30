@@ -1,14 +1,24 @@
 /* =====================================================================
    Jaypee Vidya Mandir, Tomri — site behaviour
-   Content comes from js/config.js (the SCHOOL object).
+   Content comes from the admin panel (data/content.json), or from js/config.js
+   when that is not available.
    ===================================================================== */
 (function () {
-  "use strict";
-  const S = typeof SCHOOL !== "undefined" ? SCHOOL : {};
+"use strict";
+const saved = typeof SCHOOL !== "undefined" ? SCHOOL : {};
+if (typeof LIVE_CONTENT === "undefined" || !LIVE_CONTENT) return start(saved);
+LIVE_CONTENT.then(live => {
+  start(live || saved);
+  // The sections were filled in late, so go to the linked one again.
+  const at = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (at) at.scrollIntoView();
+});
+
+function start(S) {
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const safeUrl = u => /^(https?:|mailto:|tel:|#|assets\/|\.\/|\/)/i.test(String(u || "").trim()) ? String(u).trim() : "";
+  const safeUrl = u => /^(https?:|mailto:|tel:|#|assets\/|uploads\/|\.\/|\/)/i.test(String(u || "").trim()) ? String(u).trim() : "";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const parseDate = d => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
   const fmtDate = d => { const x = parseDate(d); return x ? `${x.getDate()} ${MONTHS[x.getMonth()]} ${x.getFullYear()}` : esc(d); };
@@ -401,4 +411,5 @@
   } else {
     reveals.forEach(r => r.classList.add("in"));
   }
+}
 })();

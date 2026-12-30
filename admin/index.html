@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<!-- Only this site's own scripts may run here, and data may only go to GitHub. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<!-- Only this site's own scripts may run here, and data may only go to this site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: https:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Website Admin | Jaypee Vidya Mandir, Tomri</title>
 <link rel="icon" href="../assets/logo-jvm.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
@@ -19,39 +19,50 @@
     <img src="../assets/logo-jvm.png" alt="" width="72" height="72">
     <h1>Website Admin</h1>
     <p>Jaypee Vidya Mandir, Tomri</p>
-    <label for="token">Access key</label>
-    <input id="token" type="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_…">
+    <p id="setupNote" class="hint" hidden>First time here: choose the username and password for this panel. The setup code came with the website files.</p>
+    <div id="codeBox" hidden>
+      <label for="code">Setup code</label>
+      <input id="code" type="text" autocomplete="off" spellcheck="false">
+    </div>
+    <label for="user">Username</label>
+    <input id="user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="pass">Password</label>
+    <div class="link-row">
+      <input id="pass" type="password" autocomplete="current-password">
+      <button class="btn" type="button" id="showPass" aria-pressed="false">Show</button>
+    </div>
     <label class="check"><input id="remember" type="checkbox"> Stay signed in on this device</label>
     <p class="hint">Don't tick this on a shared computer.</p>
     <p id="loginError" class="error" role="alert"></p>
-    <button class="btn primary wide" type="submit">Sign in</button>
-    <button class="btn wide" type="button" id="lookAround">Look around without signing in</button>
-    <details>
-      <summary>How do I get an access key?</summary>
-      <ol>
-        <li>Sign in to GitHub with the <b>jaypeevidhyamandir-arch</b> account, which owns the website.</li>
-        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a>.</li>
-        <li>Give it a name, such as “Website admin”, and choose an expiry date.</li>
-        <li>Under Repository access, choose <b>Only select repositories</b>, then <b>JVMT-Web</b>.</li>
-        <li>Under Permissions, add <b>Contents</b> and set it to <b>Read and write</b>.</li>
-        <li>Generate the token, copy it and paste it above.</li>
-      </ol>
-      <p class="hint">Keep the key private, like a password. Anyone who has it can change the website. You can delete it on GitHub at any time.</p>
-    </details>
+    <button class="btn primary wide" type="submit" id="signIn">Sign in</button>
   </form>
 </main>
 
 <div id="app" hidden>
   <header class="top">
     <img src="../assets/logo-jvm.png" alt="" width="40" height="40">
-    <div class="top-title"><b>Website Admin</b><span id="state" role="status"></span></div>
+    <div class="top-title"><b>Website Admin</b></div>
     <a class="btn quiet" href="../" target="_blank" rel="noopener">View site</a>
+    <button class="btn quiet" id="pwOpen" type="button">Password</button>
     <button class="btn quiet" id="signOut" type="button">Sign out</button>
   </header>
   <div class="layout">
     <nav id="tabs" aria-label="Sections"></nav>
     <main id="panel" tabindex="-1"></main>
   </div>
+  <dialog id="pwBox" aria-labelledby="pwTitle">
+    <form id="pwForm" novalidate>
+      <h2 id="pwTitle">Change password</h2>
+      <label for="pwOld">Current password</label>
+      <input id="pwOld" type="password" autocomplete="current-password">
+      <label for="pwNew">New password (at least 8 characters)</label>
+      <input id="pwNew" type="password" autocomplete="new-password">
+      <label for="pwAgain">New password again</label>
+      <input id="pwAgain" type="password" autocomplete="new-password">
+      <p id="pwError" class="error" role="alert"></p>
+      <div class="pic-actions"><button class="btn primary" type="submit">Change password</button><button class="btn" type="button" id="pwCancel">Cancel</button></div>
+    </form>
+  </dialog>
   <div class="bar" id="bar" hidden>
     <span id="barText"></span>
     <button class="btn on-dark" id="discard" type="button">Discard</button>

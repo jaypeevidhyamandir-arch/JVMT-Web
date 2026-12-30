@@ -1,6 +1,6 @@
-/* School content for the whole website.
-   This file is written by the admin panel (/admin/). If you edit it by hand,
-   keep it valid JSON: double quotes, no comments inside, no comma after the last item. */
+/* Starting content for the website. After the first Publish in the admin panel
+   (/admin/), the live content comes from data/content.json and this copy is only a backup.
+   Keep it valid JSON: double quotes, no comments inside, no comma after the last item. */
 const SCHOOL = {
   "name": "Jaypee Vidya Mandir",
   "campus": "Tomri",

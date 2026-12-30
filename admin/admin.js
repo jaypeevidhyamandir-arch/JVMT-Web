@@ -1,15 +1,14 @@
 /* =====================================================================
    Website admin for Jaypee Vidya Mandir, Tomri.
-   Reads js/config.js from GitHub, lets the school edit it with forms, and
-   saves everything as one commit. The host then republishes the site.
+   Staff sign in with a username and password, edit the content with forms,
+   and Publish saves it on this hosting through api.php.
+   Setup steps: SETUP-ADMIN.md
    ===================================================================== */
 (function () {
   "use strict";
   if (window.top !== window.self) return;          // never run inside another page
 
-  const REPO = "jaypeevidhyamandir-arch/JVMT-Web", BRANCH = "main", CONFIG = "js/config.js";
-  const API = `https://api.github.com/repos/${REPO}`;
-  const KEY = "jvm-admin-key";
+  const CONFIG = "../js/config.js";                // starting content, used until the first Publish
   const MB = 1024 * 1024;
   const $ = s => document.querySelector(s);
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -23,8 +22,8 @@
   };
   const button = (text, cls, onclick) => el("button", { type: "button", className: cls, textContent: text, onclick });
 
-  let token = "", data = null, original = null, configSha = "", tab = "notices", busy = false;
-  const uploads = new Map();        // path → { blob, url } for files chosen in this session
+  let data = null, original = null, version = 0, tab = "notices", busy = false;
+  const uploads = new Map();        // address → { blob, url, path } for files chosen in this session
   const open = new Set();           // list items that are expanded
 
   /* ---------- What can be edited ---------- */
@@ -89,7 +88,7 @@
   function niceDate(d) { return d ? new Date(d + "T00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : ""; }
   const get = path => path ? path.split(".").reduce((o, k) => o && o[k], data) : data;
   const changed = () => JSON.stringify(data) !== JSON.stringify(original);
-  const goodLink = v => /^(https?:\/\/\S+|#[\w-]+|assets\/\S+)$/i.test(v);
+  const goodLink = v => /^(https?:\/\/\S+|#[\w-]+|(assets|uploads)\/\S+)$/i.test(v);
   const strings = o => typeof o === "string" ? [o] : o && typeof o === "object" ? Object.values(o).flatMap(strings) : [];
 
   let toastTimer;
@@ -108,8 +107,6 @@
     const img = el("img", { className: cls, alt: "", loading: "lazy" });
     if (!path) return el("span", { className: cls });
     const up = uploads.get(path);
-    // A just-published photo may not be on the site yet, so fall back to GitHub's copy.
-    img.onerror = () => { img.onerror = null; img.src = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${path}`; };
     img.src = up ? up.url : /^https?:/.test(path) ? path : "../" + path;
     return img;
   }
@@ -118,8 +115,8 @@
   const slug = name => name.replace(/\.[^.]*$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "file";
   let serial = 0;
   function keep(blob, folder, name, ext) {
-    const path = `assets/${folder}/${slug(name)}-${Date.now().toString(36)}${(serial++).toString(36)}.${ext}`;
-    uploads.set(path, { blob, url: URL.createObjectURL(blob) });
+    const path = `uploads/${folder}/${slug(name)}-${Date.now().toString(36)}${(serial++).toString(36)}.${ext}`;
+    uploads.set(path, { blob, path, url: URL.createObjectURL(blob) });
     return path;
   }
   async function addPhoto(file, folder, max = 1600) {
@@ -266,11 +263,8 @@
   function touched() {
     const c = changed();
     $("#bar").hidden = !c;
-    $("#barText").textContent = busy ? "Publishing…" : token ? "You have changes that are not on the website yet." : "Preview only. Sign in to publish changes.";
-    $("#publish").textContent = token ? "Publish" : "Sign in";
+    $("#barText").textContent = busy ? "Publishing…" : "You have changes that are not on the website yet.";
     $("#publish").disabled = $("#discard").disabled = busy;
-    $("#state").textContent = token ? "Signed in" : "Looking around, not signed in";
-    $("#signOut").textContent = token ? "Sign out" : "Sign in";
   }
 
   /* ---------- Check before publishing ---------- */
@@ -311,44 +305,31 @@
     toast(`Not published yet. ${x.text} Fill it in or delete that item, then press Publish again.`, "fail");
   }
 
-  /* ---------- GitHub ---------- */
+  /* ---------- Server ---------- */
+  const SAFE = "Your changes are still here.";
   class ApiError extends Error { constructor(status, message) { super(message); this.status = status; } }
-  async function api(path, body, method) {
-    let res;
+  async function api(what, body) {
+    let res, out = null;
+    const form = body instanceof FormData;
     try {
-      res = await fetch(API + path, {
-        method: method || (body ? "POST" : "GET"), cache: "no-store",
-        headers: { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(token && { Authorization: "Bearer " + token }) },
-        body: body && JSON.stringify(body)
-      });
-    } catch { throw new ApiError(0, "No internet connection, or GitHub could not be reached. Your changes are still here."); }
-    if (res.ok) return res.json();
-    const info = await res.json().catch(() => ({}));
-    throw new ApiError(res.status, {
-      401: "The access key is wrong or has expired. Please sign in with a new one.",
-      403: "This access key is not allowed to change the website. It needs “Contents: Read and write” for JVMT-Web.",
-      404: "This access key cannot open the website's files. Check that JVMT-Web was selected."
-    }[res.status] || `GitHub could not save this (${res.status} ${info.message || ""}). Your changes are still here.`);
+      res = await fetch("api.php?do=" + what, body === undefined ? { cache: "no-store" }
+        : { method: "POST", headers: { "X-Admin": "1", ...(!form && { "Content-Type": "application/json" }) }, body: form ? body : JSON.stringify(body) });
+    } catch { throw new ApiError(0, "No internet connection, or the website could not be reached."); }
+    try { out = await res.json(); } catch { /* not our server's answer */ }
+    if (!out) throw new ApiError(res.ok || res.status === 404 ? -1 : res.status, `The hosting gave an unexpected answer (${res.status}). Please try again.`);
+    if (!res.ok) throw new ApiError(res.status, out.error || "Something went wrong.");
+    return out;
   }
-  const bytesToB64 = blob => new Promise((ok, no) => {
-    const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(blob);
-  });
-  function parse(text) {
-    const at = text.indexOf("const SCHOOL = ");
-    return JSON.parse(text.slice(at + 15, text.lastIndexOf("}") + 1));
-  }
-  const HEAD = `/* School content for the whole website.
-   This file is written by the admin panel (/admin/). If you edit it by hand,
-   keep it valid JSON: double quotes, no comments inside, no comma after the last item. */
-`;
+
   async function load() {
-    let text;
-    if (token) {
-      const f = await api(`/contents/${CONFIG}?ref=${BRANCH}`);
-      configSha = f.sha;
-      text = new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g, "")), c => c.charCodeAt(0)));
-    } else text = await (await fetch("../" + CONFIG, { cache: "no-store" })).text();
-    data = parse(text); original = clone(data);
+    const got = await api("load", {});
+    version = got.version;
+    if (got.data) data = got.data;
+    else {
+      const text = await (await fetch(CONFIG, { cache: "no-cache" })).text();
+      data = JSON.parse(text.slice(text.indexOf("const SCHOOL = ") + 15, text.lastIndexOf("}") + 1));
+    }
+    original = clone(data);
   }
 
   async function publish() {
@@ -359,88 +340,78 @@
     busy = true; touched();
     document.body.inert = true;
     try {
-      const head = (await api(`/git/ref/heads/${BRANCH}`)).object.sha;
-      const now = await api(`/contents/${CONFIG}?ref=${head}`);
-      if (now.sha !== configSha) throw new Error("Someone else changed the website after you opened this page. Note down your changes, reload the page and enter them again.");
-      const base = (await api(`/git/commits/${head}`)).tree.sha;
-      const used = new Set(strings(data)), tree = [], sent = [];
-      for (const [path, u] of uploads) {
-        if (u.done || !used.has(path)) continue;
-        $("#barText").textContent = `Uploading file ${sent.length + 1}…`;
-        const b = await api("/git/blobs", { content: await bytesToB64(u.blob), encoding: "base64" });
-        tree.push({ path, mode: "100644", type: "blob", sha: b.sha }); sent.push(u);
+      const used = new Set(strings(data)), waiting = [...uploads].filter(([path, u]) => !u.done && used.has(path));
+      for (const [i, [path, u]] of waiting.entries()) {
+        $("#barText").textContent = `Uploading file ${i + 1} of ${waiting.length}…`;
+        const form = new FormData();
+        form.append("path", path); form.append("file", u.blob, "file");
+        await api("upload", form);
+        u.done = true;
       }
-      tree.push(...await removals(used, base));
-      const text = HEAD + "const SCHOOL = " + JSON.stringify(data, null, 2) + ";\n";
-      const cfg = await api("/git/blobs", { content: text, encoding: "utf-8" });
-      tree.push({ path: CONFIG, mode: "100644", type: "blob", sha: cfg.sha });
-      const names = TABS.filter(t => t.parts.some(p => p.path ? JSON.stringify(get(p.path)) !== JSON.stringify(p.path.split(".").reduce((o, k) => o && o[k], original))
-        : p.fields.some(f => data[f.key] !== original[f.key]))).map(t => t.label);
-      const newTree = await api("/git/trees", { base_tree: base, tree });
-      const commit = await api("/git/commits", { message: `Update from admin panel: ${names.join(", ") || "content"}`, tree: newTree.sha, parents: [head] });
-      await api(`/git/refs/heads/${BRANCH}`, { sha: commit.sha, force: false }, "PATCH");
-      sent.forEach(u => { u.done = true; });
-      configSha = cfg.sha; original = clone(data);
-      toast("Published. The website will update in about 1 to 5 minutes.", "done");
-    } catch (e) { toast(e.message || "Could not publish. Your changes are still here.", "fail"); }
-    finally { busy = false; document.body.inert = false; touched(); }
-  }
-
-  // Files the school removed in this edit are deleted too, unless the page itself still uses them.
-  async function removals(used, base) {
-    const gone = [...new Set(strings(original))].filter(p => /^assets\//.test(p) && !used.has(p));
-    if (!gone.length) return [];
-    let page;
-    try {
-      const got = await Promise.all(["../index.html", "../css/style.css"].map(u => fetch(u)));
-      if (got.some(r => !r.ok)) return [];
-      page = (await Promise.all(got.map(r => r.text()))).join("\n");
-    } catch { return []; }
-    const files = new Set((await api(`/git/trees/${base}?recursive=1`)).tree.map(x => x.path));
-    return gone.filter(p => files.has(p) && !page.includes(p)).map(path => ({ path, mode: "100644", type: "blob", sha: null }));
+      $("#barText").textContent = "Publishing…";
+      version = (await api("save", { version, data: JSON.stringify(data) })).version;
+      original = clone(data);
+      toast("Published. Refresh the website to see it.", "done");
+    } catch (e) {
+      if (e.status === 401) showLogin(`Your sign-in has ended. Sign in again to publish. ${SAFE}`);
+      else if (e.status === 409 && e.message === "changed") toast("Someone else changed the website after you opened this page. Note down your changes, reload the page and enter them again.", "fail");
+      else toast(`Not published. ${e.message} ${SAFE}`, "fail");
+    }
+    finally { busy = false; document.body.inert = false; if (data) touched(); }
   }
 
   /* ---------- Sign in and out ---------- */
-  const store = where => { try { return window[where]; } catch { return null; } };
-  function forget() { ["localStorage", "sessionStorage"].forEach(w => store(w) && store(w).removeItem(KEY)); token = ""; }
+  let first = false;                                // no username and password created yet
   function showLogin(message = "") {
-    $("#app").hidden = true; $("#login").hidden = false; $("#loginError").textContent = message; $("#token").focus();
+    $("#app").hidden = true; $("#login").hidden = false; $("#toast").hidden = true;
+    $("#codeBox").hidden = $("#setupNote").hidden = !first;
+    $("#pass").autocomplete = first ? "new-password" : "current-password";
+    $("#signIn").textContent = first ? "Create login" : "Sign in";
+    $("#loginError").textContent = message;
+    (first ? $("#code") : $("#user").value ? $("#pass") : $("#user")).focus();
   }
-  async function enter(keepWork) {
-    if (keepWork) {                                 // signed in after trying things out: keep the edits
-      const mine = data, was = JSON.stringify(original);
-      await load();
-      if (JSON.stringify(original) === was) data = mine;
-      else toast("The website had newer content, so it was loaded again. Please redo your changes.", "fail");
-    } else await load();
+  async function enter() {
+    const mine = data && changed() ? data : null, was = version;     // edits from before the sign-in ended
+    await load();
+    let lost = false;
+    if (mine) version === was ? data = mine : lost = true;
     $("#login").hidden = true; $("#app").hidden = false; draw();
+    if (lost) toast("Someone else changed the website in the meantime, so the newest content was loaded. Please redo your changes.", "fail");
   }
   $("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const key = $("#token").value.trim(), go = e.submitter || $("#loginForm button[type=submit]");
-    if (!/^[\x21-\x7e]+$/.test(key)) return showLogin("Please paste your access key.");
-    token = key; go.disabled = true; $("#loginError").textContent = "";
+    const user = $("#user").value.trim(), password = $("#pass").value, go = $("#signIn");
+    if (!user || !password || (first && !$("#code").value.trim())) return showLogin("Please fill in every box.");
+    go.disabled = true; $("#loginError").textContent = "";
     try {
-      const repo = await api("");
-      if (!repo.permissions || !repo.permissions.push) throw new Error("This key's account cannot change the website. Create the key with the jaypeevidhyamandir-arch account.");
-      await enter(data && changed());
-      const s = store($("#remember").checked ? "localStorage" : "sessionStorage");
-      if (s) s.setItem(KEY, key);
-      $("#token").value = "";
-    } catch (err) { token = ""; showLogin(err.message); }
+      await api(first ? "setup" : "login", { user, password, stay: $("#remember").checked, code: $("#code").value });
+      first = false;
+      await enter();
+      $("#pass").value = $("#code").value = "";
+    } catch (err) { showLogin(err.message); }
     finally { go.disabled = false; }
   });
-  $("#lookAround").addEventListener("click", async () => {
-    token = "";
-    try { if (data) { $("#login").hidden = true; $("#app").hidden = false; draw(); } else await enter(); }
-    catch { showLogin("The website content could not be loaded. Please try again."); }
+  $("#showPass").addEventListener("click", () => {
+    const show = $("#pass").type === "password";
+    $("#pass").type = show ? "text" : "password";
+    $("#showPass").textContent = show ? "Hide" : "Show";
+    $("#showPass").setAttribute("aria-pressed", show);
   });
-  $("#signOut").addEventListener("click", () => {
-    if (token && changed() && !confirm("Sign out and lose the changes you have not published?")) return;
-    if (token) { forget(); data = original = null; uploads.clear(); open.clear(); }
+  $("#signOut").addEventListener("click", async () => {
+    if (changed() && !confirm("Sign out and lose the changes you have not published?")) return;
+    try { await api("logout", {}); } catch (e) { return toast(`Not signed out. ${e.message}`, "fail"); }
+    data = original = null; uploads.clear(); open.clear();
     showLogin();
   });
-  $("#publish").addEventListener("click", () => token ? publish() : showLogin());
+  $("#pwOpen").addEventListener("click", () => { $("#pwForm").reset(); $("#pwError").textContent = ""; $("#pwBox").showModal(); });
+  $("#pwCancel").addEventListener("click", () => $("#pwBox").close());
+  $("#pwForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("#pwNew").value !== $("#pwAgain").value) { $("#pwError").textContent = "The two new passwords are not the same."; return; }
+    try { await api("password", { old: $("#pwOld").value, password: $("#pwNew").value }); $("#pwBox").close(); toast("Password changed.", "done"); }
+    catch (err) { $("#pwError").textContent = err.message; }
+  });
+  $("#publish").addEventListener("click", publish);
   $("#discard").addEventListener("click", () => {
     if (!confirm("Discard all changes that are not published?")) return;
     data = clone(original); open.clear(); draw();
@@ -448,8 +419,13 @@
   window.addEventListener("beforeunload", e => { if (data && changed()) e.preventDefault(); });
 
   (async () => {
-    token = ["sessionStorage", "localStorage"].map(w => store(w) && store(w).getItem(KEY)).find(Boolean) || "";
-    if (!token) return showLogin();
-    try { await enter(); } catch (e) { if (e.status === 401) forget(); token = ""; showLogin(e.message); }
+    try {
+      const s = await api("status");
+      first = !s.account;
+      if (s.signedIn) await enter(); else showLogin();
+    } catch (e) {
+      if (e.status === -1) { showLogin("The login works only on the school's own hosting (with PHP). It cannot run on this address."); $("#signIn").disabled = true; }
+      else showLogin(e.message);
+    }
   })();
 })();
