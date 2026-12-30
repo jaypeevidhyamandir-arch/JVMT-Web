@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Only this site's own scripts may run here, and data may only go to GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Website Admin | Jaypee Vidya Mandir, Tomri</title>
+<link rel="icon" href="../assets/logo-jvm.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<main id="login" class="login" hidden>
+  <form id="loginForm" class="login-box" novalidate>
+    <img src="../assets/logo-jvm.png" alt="" width="72" height="72">
+    <h1>Website Admin</h1>
+    <p>Jaypee Vidya Mandir, Tomri</p>
+    <label for="token">Access key</label>
+    <input id="token" type="password" autocomplete="current-password" spellcheck="false" placeholder="github_pat_…">
+    <label class="check"><input id="remember" type="checkbox"> Stay signed in on this device</label>
+    <p class="hint">Don't tick this on a shared computer.</p>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="btn primary wide" type="submit">Sign in</button>
+    <button class="btn wide" type="button" id="lookAround">Look around without signing in</button>
+    <details>
+      <summary>How do I get an access key?</summary>
+      <ol>
+        <li>Sign in to GitHub with the <b>jaypeevidhyamandir-arch</b> account, which owns the website.</li>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">New fine-grained token</a>.</li>
+        <li>Give it a name, such as “Website admin”, and choose an expiry date.</li>
+        <li>Under Repository access, choose <b>Only select repositories</b>, then <b>JVMT-Web</b>.</li>
+        <li>Under Permissions, add <b>Contents</b> and set it to <b>Read and write</b>.</li>
+        <li>Generate the token, copy it and paste it above.</li>
+      </ol>
+      <p class="hint">Keep the key private, like a password. Anyone who has it can change the website. You can delete it on GitHub at any time.</p>
+    </details>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <img src="../assets/logo-jvm.png" alt="" width="40" height="40">
+    <div class="top-title"><b>Website Admin</b><span id="state" role="status"></span></div>
+    <a class="btn quiet" href="../" target="_blank" rel="noopener">View site</a>
+    <button class="btn quiet" id="signOut" type="button">Sign out</button>
+  </header>
+  <div class="layout">
+    <nav id="tabs" aria-label="Sections"></nav>
+    <main id="panel" tabindex="-1"></main>
+  </div>
+  <div class="bar" id="bar" hidden>
+    <span id="barText"></span>
+    <button class="btn on-dark" id="discard" type="button">Discard</button>
+    <button class="btn accent" id="publish" type="button">Publish</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<noscript>This page needs JavaScript.</noscript>
+<script src="admin.js"></script>
+</body>
+</html>

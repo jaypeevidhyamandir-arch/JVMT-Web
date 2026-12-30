@@ -6,20 +6,23 @@ A one-page, mobile-friendly school website. Plain HTML, CSS and JavaScript, so t
 ```
 index.html        the page
 css/style.css     design (theme colours are at the top, under :root)
-js/config.js      ALL school details: edit this file to update the site
+js/config.js      ALL school details (written by the admin panel)
+admin/            admin panel, opened at /admin/
 js/main.js        behaviour (menu, gallery, notices, form)
 assets/           logo, photos
 ```
 
 ## How to update content
-Open `js/config.js`. You can change:
-- **School details**: phone, email, school code, classes, principal's name and message
-- **Notices**: add a new line at the top of `notices` (date format `YYYY-MM-DD`). Notices from the last 14 days get a red "New" badge automatically.
-- **Events**: past events disappear on their own.
-- **Key numbers (stats)**: fill in `value` and the strip appears.
-- **CBSE disclosure**: put each PDF in `assets/docs/` and set `link: "assets/docs/fee-structure.pdf"`.
+Open **`/admin/`** on the website (for example https://jvmt-web.onrender.com/admin/) and sign in with an access key.
+You can change notices, events, gallery, teachers, cover photos, the principal's message, contact details, results and the CBSE disclosure, and upload photos and PDFs. **Publish** saves everything to GitHub as one commit, and the host then updates the site.
 
-Any field left `""` is hidden automatically, so nothing shows as blank.
+**Access key:** a GitHub fine-grained token made with the account that owns this repository, limited to this repository, with *Contents: Read and write*. The sign-in page lists the steps. Never put the key in this repository.
+
+If you change `REPO` or `BRANCH` (for example after moving the repository), update them at the top of `admin/admin.js`.
+
+`js/config.js` can still be edited by hand, but it must stay valid JSON after `const SCHOOL =` (double quotes, no comments inside, no comma after the last item), because the admin panel reads and rewrites it.
+
+Photos and files removed in the admin panel are deleted from the site, but can be recovered from the repository's history.
 
 ## Photos to add
 | File | Used for |
