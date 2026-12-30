@@ -274,6 +274,16 @@
   }
 
   /* ---------- Check before publishing ---------- */
+  // An item that was added but never filled in should not stop everything else.
+  function dropBlank() {
+    let n = 0;
+    for (const t of TABS) for (const p of t.parts) {
+      if (!p.blank) continue;
+      const list = get(p.path), empty = JSON.stringify(p.blank());
+      for (let i = list.length - 1; i >= 0; i--) if (JSON.stringify(list[i]) === empty) { list.splice(i, 1); n++; }
+    }
+    if (n) draw();
+  }
   function firstProblem() {
     for (const t of TABS) for (const p of t.parts) {
       if (p.plain) continue;
@@ -298,7 +308,7 @@
     const box = scope.querySelectorAll(".field")[x.p.fields.indexOf(x.f)];
     box.classList.add("bad"); box.scrollIntoView({ block: "center" });
     const i = box.querySelector("input, select, textarea, button"); if (i) i.focus({ preventScroll: true });
-    toast(x.text, "fail");
+    toast(`Not published yet. ${x.text} Fill it in or delete that item, then press Publish again.`, "fail");
   }
 
   /* ---------- GitHub ---------- */
@@ -342,6 +352,8 @@
   }
 
   async function publish() {
+    dropBlank();
+    if (!changed()) return toast("There is nothing new to publish.");
     const bad = firstProblem();
     if (bad) return showProblem(bad);
     busy = true; touched();
